@@ -1,0 +1,497 @@
+:root {
+    --bg-deep: #0B1026;
+    --bg-mid: #151B3D;
+    --lavender: #B8A9E8;
+    --text: #F5F2EA;
+    --gold: #D6B56D;
+
+    --font-heading: "Caveat", cursive;
+    --font-body: "Poppins", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, var(--bg-mid), var(--bg-deep) 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: center;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+    color: var(--lavender);
+}
+
+input,
+button {
+    width: 100%;
+    max-width: 320px;
+    height: 48px;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 16px;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--lavender);
+    color: var(--text);
+    color-scheme: dark;
+    padding: 0 16px;
+}
+
+button {
+    background: var(--gold);
+    border: none;
+    color: var(--bg-deep);
+    font-weight: 500;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#message {
+    min-height: 1.6em;
+    color: var(--gold);
+}
+
+
+/* ---------- Night sky ---------- */
+
+/* the moon */
+html::before {
+    content: "";
+    position: fixed;
+    top: 56px;
+    right: 40px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow:
+        0 0 24px 6px rgba(245, 242, 234, 0.35),
+        0 0 90px 40px rgba(184, 169, 232, 0.2);
+    z-index: -1;
+}
+
+/* small, steady stars */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 20px 40px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 130px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 160px 70px, #fff, transparent),
+        radial-gradient(1px 1px at 220px 190px, #fff, transparent),
+        radial-gradient(1px 1px at 60px 220px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 130px 250px, #fff, transparent);
+    background-size: 260px 280px;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+/* bigger stars that twinkle */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 50px 90px, var(--gold), transparent),
+        radial-gradient(2px 2px at 200px 30px, #fff, transparent),
+        radial-gradient(2.5px 2.5px at 120px 200px, var(--lavender), transparent),
+        radial-gradient(2px 2px at 280px 150px, #fff, transparent);
+    background-size: 340px 310px;
+    animation: twinkle 4s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.25; }
+    50%      { opacity: 1; }
+}
+
+/* soft entrance for the content */
+main {
+    animation: fadeUp 1.4s ease-out both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* heading glow */
+h1 {
+    text-shadow: 0 0 18px rgba(184, 169, 232, 0.55);
+}
+
+
+
+/* ---------- Hub ---------- */
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 320px;
+    margin: 12px 0;
+}
+
+.room {
+    display: block;
+    padding: 16px;
+    min-height: 56px;
+    border: 1px solid rgba(184, 169, 232, 0.35);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: transform 0.2s, box-shadow 0.4s, border-color 0.4s;
+}
+
+.room:active {
+    transform: scale(0.97);
+}
+
+.room.visited {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(214, 181, 109, 0.35);
+}
+
+.room.visited::after {
+    content: " ✦";
+    color: var(--gold);
+}
+
+.room.locked {
+    opacity: 0.45;
+    border-style: dashed;
+}
+
+#progress {
+    color: var(--gold);
+    font-size: 0.95rem;
+}
+
+
+
+/* ---------- Room pages ---------- */
+
+main.page {
+    justify-content: flex-start;
+    padding-top: 32px;
+    padding-bottom: 80px;
+}
+
+.back {
+    align-self: flex-start;
+    color: var(--gold);
+    text-decoration: none;
+    padding: 8px 0;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin: 4px 0 6px;
+    color: var(--text);
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 24px;
+    padding-left: 32px;
+    text-align: left;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--lavender), transparent);
+}
+
+.memory {
+    position: relative;
+    margin-bottom: 40px;
+    padding: 16px;
+    border: 1px solid rgba(184, 169, 232, 0.3);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s, transform 0.9s;
+}
+
+.memory.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.memory::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px 3px rgba(214, 181, 109, 0.6);
+}
+
+.memory time {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+
+
+/* ---------- Letters ---------- */
+
+.letters {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 16px;
+}
+
+.letter {
+    border: 1px solid rgba(184, 169, 232, 0.35);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.letter-toggle {
+    max-width: none;
+    height: auto;
+    min-height: 56px;
+    padding: 16px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    color: var(--text);
+    font-size: 1.05rem;
+    text-align: left;
+}
+
+.letter.opened {
+    border-color: var(--gold);
+}
+
+.letter.opened .letter-toggle::after {
+    content: " ✦";
+    color: var(--gold);
+}
+
+.letter-body {
+    max-height: 0;
+    padding: 0 16px;
+    text-align: left;
+    overflow: hidden;
+    transition: max-height 0.6s ease, padding 0.6s ease;
+}
+
+.letter.open .letter-body {
+    max-height: 600px;
+    padding: 0 16px 20px;
+}
+
+
+/* ---------- Photo Wall ---------- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 20px;
+}
+
+.polaroid {
+    margin: 0;
+    padding: 8px 8px 4px;
+    background: var(--text);
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    transform: rotate(-2deg);
+    transition: transform 0.2s;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2.5deg);
+}
+
+.polaroid:nth-child(3n) {
+    transform: rotate(-1deg);
+}
+
+.polaroid:active {
+    transform: scale(0.96);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--bg-mid);
+}
+
+.polaroid figcaption {
+    padding: 8px 2px 6px;
+    color: var(--bg-deep);
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* enlarged view */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 24px;
+    background: rgba(11, 16, 38, 0.94);
+    text-align: center;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 68vh;
+    border: 8px solid var(--text);
+    border-radius: 4px;
+    box-shadow: 0 0 40px rgba(184, 169, 232, 0.3);
+}
+
+#lightbox-caption {
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+}
+
+.lightbox-hint {
+    color: var(--lavender);
+    font-size: 0.8rem;
+}
+
+
+/* ---------- Final Gift ---------- */
+
+#star-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+#star {
+    width: 80px;
+    height: 80px;
+    max-width: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, var(--gold) 70%);
+    color: var(--bg-deep);
+    font-size: 2rem;
+    box-shadow: 0 0 30px 10px rgba(214, 181, 109, 0.5);
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1);    box-shadow: 0 0 30px 10px rgba(214, 181, 109, 0.4); }
+    50%      { transform: scale(1.12); box-shadow: 0 0 50px 18px rgba(214, 181, 109, 0.7); }
+}
+
+#star.burst {
+    animation: burst 0.9s ease-in forwards;
+}
+
+@keyframes burst {
+    to { transform: scale(16); opacity: 0; }
+}
+
+#reveal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    max-width: 360px;
+    animation: fadeUp 1.4s ease-out both;
+}
+
+#typed-message {
+    min-height: 8em;
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+#typed-message.typing::after {
+    content: "|";
+    color: var(--gold);
+    animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+#gift-back {
+    align-self: center;
+    opacity: 0.6;
+    font-size: 0.9rem;
+}

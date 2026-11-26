@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div id="star-area">
+            <p id="gift-hint">One last light is waiting for you...</p>
+            <button id="star" aria-label="Open the gift">✦</button>
+        </div>
+
+        <section id="reveal" hidden>
+            <h1>Happy Birthday</h1>
+            <p id="typed-message"></p>
+            <button id="voice-button" hidden>Play my voice note 🎧</button>
+            <audio id="voice" src="audio/voice.mp3" preload="none"></audio>
+        </section>
+
+        <a href="hub.html" class="back" id="gift-back">← Back</a>
+    </main>
+    <script src="gift.js"></script>
+</body>
+</html>

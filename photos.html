@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Wall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-room="photos">
+    <main class="page">
+        <a href="hub.html" class="back">← Back</a>
+        <h1>Photo Wall</h1>
+        <p>Tap any photo to see it closer.</p>
+
+        <section class="gallery">
+            <figure class="polaroid">
+                <img src="images/photo1.jpg" alt="Placeholder photo 1" loading="lazy">
+                <figcaption>Caption one</figcaption>
+            </figure>
+
+            <figure class="polaroid">
+                <img src="images/photo2.jpg" alt="Placeholder photo 2" loading="lazy">
+                <figcaption>Caption two</figcaption>
+            </figure>
+
+            <figure class="polaroid">
+                <img src="images/photo3.jpg" alt="Placeholder photo 3" loading="lazy">
+                <figcaption>Caption three</figcaption>
+            </figure>
+
+            <figure class="polaroid">
+                <img src="images/photo7.jpg" alt="Placeholder photo 4" loading="lazy">
+                <figcaption>Caption seven</figcaption>
+            </figure>
+
+        </section>
+    </main>
+
+    <div class="lightbox" id="lightbox">
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption"></p>
+        <span class="lightbox-hint">Tap anywhere to close</span>
+    </div>
+
+    <script src="room.js"></script>
+    <script src="photos.js"></script>
+</body>
+</html>
